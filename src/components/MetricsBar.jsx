@@ -8,25 +8,25 @@ const MetricsBar = () => {
       icon: TrendingUp,
       value: '16+',
       label: 'Years of Excellence',
-      color: 'text-primary-400'
+      color: 'text-primary-700'
     },
     {
       icon: Award,
       value: 'Top 10%',
       label: 'Performance Driver',
-      color: 'text-accent-400'
+      color: 'text-accent-700'
     },
     {
       icon: Users,
       value: 'National',
       label: 'Level Facilitator',
-      color: 'text-primary-400'
+      color: 'text-primary-700'
     },
     {
       icon: Target,
       value: '#1',
       label: 'Ranked Trainer Nationally',
-      color: 'text-accent-400'
+      color: 'text-accent-700'
     }
   ];
 
@@ -46,8 +46,11 @@ const MetricsBar = () => {
   };
 
   return (
-    <section className="relative py-16 bg-neutral-800/50 backdrop-blur-sm border-y border-neutral-700/50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="relative py-20 bg-transparent">
+      {/* Subtle glow effect that blends into the page */}
+      <div className="absolute inset-0 bg-primary-500/5 blur-[120px] rounded-full transform -translate-y-1/2 pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <motion.div
           variants={container}
           initial="hidden"
@@ -61,17 +64,17 @@ const MetricsBar = () => {
               <motion.div
                 key={index}
                 variants={item}
-                className="text-center group"
+                className="text-center group p-6 rounded-2xl bg-white/80 backdrop-blur-sm border border-neutral-200 hover:border-primary-300 transition-all duration-300 shadow-sm hover:shadow-md"
               >
                 <div className="mb-4 flex justify-center">
-                  <div className={`p-3 rounded-xl bg-neutral-900/50 border border-neutral-700/50 group-hover:border-neutral-600 transition-colors ${metric.color}`}>
+                  <div className={`p-3 rounded-xl bg-neutral-50 group-hover:bg-primary-50 transition-colors ${metric.color}`}>
                     <Icon className="w-8 h-8" />
                   </div>
                 </div>
                 <div className={`text-4xl lg:text-5xl font-bold mb-2 font-display ${metric.color}`}>
                   {metric.value}
                 </div>
-                <div className="text-neutral-400 text-sm lg:text-base font-medium">
+                <div className="text-neutral-600 text-sm lg:text-base font-medium">
                   {metric.label}
                 </div>
               </motion.div>
@@ -79,6 +82,9 @@ const MetricsBar = () => {
           })}
         </motion.div>
       </div>
+
+      {/* Subtle divider that doesn't go full-width */}
+      <div className="max-w-4xl mx-auto mt-16 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent" />
     </section>
   );
 };

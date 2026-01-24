@@ -49,11 +49,11 @@ const Testimonials = () => {
   }, []);
 
   return (
-    <section className="relative py-24 bg-gradient-to-b from-neutral-800 to-neutral-900 overflow-hidden">
+    <section className="relative py-24 bg-transparent overflow-hidden">
       {/* Background Decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-10 left-10 w-96 h-96 bg-primary-500 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent-500 rounded-full blur-3xl"></div>
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-10 left-10 w-96 h-96 bg-primary-700 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent-700 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative max-w-5xl mx-auto px-6 lg:px-8">
@@ -65,13 +65,13 @@ const Testimonials = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-4">
             Professional{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
               Endorsements
             </span>
           </h2>
-          <p className="text-xl text-neutral-400">
+          <p className="text-xl text-neutral-600">
             What colleagues and leaders say about working with Amy
           </p>
         </motion.div>
@@ -80,13 +80,13 @@ const Testimonials = () => {
         <div className="relative">
           {/* Quote Icon */}
           <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 z-10">
-            <div className="w-16 h-16 bg-gradient-to-br from-primary-500 to-accent-500 rounded-2xl flex items-center justify-center shadow-xl rotate-12">
+            <div className="w-16 h-16 bg-gradient-to-br from-primary-700 to-accent-700 rounded-2xl flex items-center justify-center shadow-xl rotate-12">
               <Quote className="w-8 h-8 text-white" />
             </div>
           </div>
 
           {/* Testimonial Card */}
-          <div className="bg-neutral-800/50 backdrop-blur-sm border border-neutral-700/50 rounded-3xl p-12 md:p-16 shadow-2xl min-h-[400px] flex flex-col justify-center">
+          <div className="bg-white/90 backdrop-blur-sm border border-neutral-200 rounded-3xl p-12 md:p-16 shadow-2xl min-h-[400px] flex flex-col justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -97,19 +97,19 @@ const Testimonials = () => {
                 className="text-center"
               >
                 {/* Quote Text */}
-                <p className="text-2xl md:text-3xl text-neutral-200 font-light leading-relaxed mb-10 italic">
+                <p className="text-2xl md:text-3xl text-neutral-700 font-light leading-relaxed mb-10 italic">
                   "{testimonials[currentIndex].quote}"
                 </p>
 
                 {/* Author Info */}
                 <div className="space-y-2">
-                  <div className="text-xl font-bold text-white">
+                  <div className="text-xl font-bold text-primary-900">
                     {testimonials[currentIndex].author}
                   </div>
-                  <div className="text-primary-400 font-medium">
+                  <div className="text-primary-700 font-medium">
                     {testimonials[currentIndex].role}
                   </div>
-                  <div className="text-neutral-400">
+                  <div className="text-neutral-600">
                     {testimonials[currentIndex].company}
                   </div>
                 </div>
@@ -123,10 +123,10 @@ const Testimonials = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={prevTestimonial}
-              className="w-12 h-12 rounded-full bg-neutral-800 border border-neutral-700 hover:border-primary-500 flex items-center justify-center transition-all duration-300 group"
+              className="w-12 h-12 rounded-full bg-white border border-neutral-300 hover:border-primary-700 flex items-center justify-center transition-all duration-300 group shadow-sm"
               aria-label="Previous testimonial"
             >
-              <ChevronLeft className="w-6 h-6 text-neutral-400 group-hover:text-primary-400" />
+              <ChevronLeft className="w-6 h-6 text-neutral-600 group-hover:text-primary-700" />
             </motion.button>
 
             {/* Dots Indicator */}
@@ -141,8 +141,8 @@ const Testimonials = () => {
                   <div
                     className={`h-2 rounded-full transition-all duration-300 ${
                       index === currentIndex
-                        ? 'w-8 bg-gradient-to-r from-primary-500 to-accent-500'
-                        : 'w-2 bg-neutral-600 group-hover:bg-neutral-500'
+                        ? 'w-8 bg-gradient-to-r from-primary-700 to-accent-700'
+                        : 'w-2 bg-neutral-300 group-hover:bg-neutral-400'
                     }`}
                   />
                 </button>
@@ -153,10 +153,10 @@ const Testimonials = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={nextTestimonial}
-              className="w-12 h-12 rounded-full bg-neutral-800 border border-neutral-700 hover:border-primary-500 flex items-center justify-center transition-all duration-300 group"
+              className="w-12 h-12 rounded-full bg-white border border-neutral-300 hover:border-primary-700 flex items-center justify-center transition-all duration-300 group shadow-sm"
               aria-label="Next testimonial"
             >
-              <ChevronRight className="w-6 h-6 text-neutral-400 group-hover:text-primary-400" />
+              <ChevronRight className="w-6 h-6 text-neutral-600 group-hover:text-primary-700" />
             </motion.button>
           </div>
         </div>

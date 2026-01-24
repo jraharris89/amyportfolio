@@ -70,7 +70,7 @@ const Skills = () => {
   };
 
   return (
-    <section className="relative py-24 bg-neutral-900">
+    <section className="relative py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -80,13 +80,13 @@ const Skills = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-4">
             Skills &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
               Expertise
             </span>
           </h2>
-          <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-xl text-neutral-600 max-w-2xl mx-auto">
             Comprehensive capabilities spanning leadership, facilitation, and instructional design
           </p>
         </motion.div>
@@ -100,14 +100,14 @@ const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: catIndex * 0.1 }}
-              className="bg-neutral-800/50 backdrop-blur-sm border border-neutral-700/50 rounded-2xl p-8 hover:border-neutral-600 transition-all duration-300"
+              className="bg-white/80 backdrop-blur-sm border border-neutral-200 rounded-2xl p-8 hover:border-neutral-300 transition-all duration-300 shadow-sm"
             >
               {/* Category Header */}
               <div className="mb-6">
-                <h3 className={`text-2xl font-display font-bold text-${category.color}-400 mb-2`}>
+                <h3 className={`text-2xl font-display font-bold mb-2 ${category.color === 'primary' ? 'text-primary-700' : 'text-accent-700'}`}>
                   {category.title}
                 </h3>
-                <div className={`w-16 h-1 bg-gradient-to-r from-${category.color}-500 to-${category.color}-600 rounded-full`}></div>
+                <div className={`w-16 h-1 rounded-full ${category.color === 'primary' ? 'bg-gradient-to-r from-primary-700 to-primary-800' : 'bg-gradient-to-r from-accent-700 to-accent-800'}`}></div>
               </div>
 
               {/* Skills Grid */}
@@ -125,12 +125,16 @@ const Skills = () => {
                       key={skillIndex}
                       variants={item}
                       whileHover={{ x: 5 }}
-                      className="flex items-center gap-3 p-3 rounded-lg bg-neutral-900/50 hover:bg-neutral-900 transition-all duration-200 group"
+                      className="flex items-center gap-3 p-3 rounded-lg bg-neutral-50 hover:bg-neutral-100 transition-all duration-200 group"
                     >
-                      <div className={`flex-shrink-0 w-10 h-10 rounded-lg bg-${category.color}-500/10 flex items-center justify-center group-hover:bg-${category.color}-500/20 transition-colors`}>
-                        <Icon className={`w-5 h-5 text-${category.color}-400`} />
+                      <div className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                        category.color === 'primary'
+                          ? 'bg-primary-50 group-hover:bg-primary-100'
+                          : 'bg-accent-50 group-hover:bg-accent-100'
+                      }`}>
+                        <Icon className={`w-5 h-5 ${category.color === 'primary' ? 'text-primary-700' : 'text-accent-700'}`} />
                       </div>
-                      <span className="text-neutral-300 font-medium group-hover:text-white transition-colors">
+                      <span className="text-neutral-700 font-medium group-hover:text-primary-900 transition-colors">
                         {skill.name}
                       </span>
                     </motion.div>
@@ -165,7 +169,7 @@ const Skills = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
                 whileHover={{ scale: 1.05 }}
-                className="px-5 py-2.5 bg-gradient-to-r from-neutral-800 to-neutral-700 border border-neutral-600/50 text-neutral-300 rounded-full text-sm font-medium hover:border-primary-500/50 transition-all duration-200"
+                className="px-5 py-2.5 bg-white border border-neutral-200 text-neutral-700 rounded-full text-sm font-medium hover:border-primary-300 hover:bg-primary-50 transition-all duration-200 shadow-sm"
               >
                 {competency}
               </motion.span>

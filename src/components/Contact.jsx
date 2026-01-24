@@ -31,7 +31,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="relative py-24 bg-gradient-to-b from-neutral-900 via-neutral-800 to-neutral-900">
+    <section id="contact" className="relative py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -41,13 +41,13 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-4">
             Let's{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
               Connect
             </span>
           </h2>
-          <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-xl text-neutral-600 max-w-2xl mx-auto">
             Interested in discussing leadership development, training programs, or collaboration opportunities?
           </p>
         </motion.div>
@@ -62,8 +62,8 @@ const Contact = () => {
             className="space-y-8"
           >
             <div>
-              <h3 className="text-2xl font-display font-bold text-white mb-6">Get in Touch</h3>
-              <p className="text-neutral-300 leading-relaxed mb-8">
+              <h3 className="text-2xl font-display font-bold text-primary-900 mb-6">Get in Touch</h3>
+              <p className="text-neutral-700 leading-relaxed mb-8">
                 I'm always open to discussing new opportunities, partnerships, or how I can help elevate your organization's leadership development initiatives.
               </p>
             </div>
@@ -73,14 +73,14 @@ const Contact = () => {
               <motion.a
                 href="mailto:amytracyhansen@gmail.com"
                 whileHover={{ x: 5 }}
-                className="flex items-center gap-4 p-4 bg-neutral-800/50 border border-neutral-700/50 rounded-xl hover:border-primary-500/50 transition-all duration-300 group"
+                className="flex items-center gap-4 p-4 bg-white/80 border border-neutral-200 rounded-xl hover:border-primary-300 transition-all duration-300 group shadow-sm"
               >
-                <div className="w-12 h-12 bg-primary-500/10 rounded-lg flex items-center justify-center group-hover:bg-primary-500/20 transition-colors">
-                  <Mail className="w-6 h-6 text-primary-400" />
+                <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center group-hover:bg-primary-100 transition-colors">
+                  <Mail className="w-6 h-6 text-primary-700" />
                 </div>
                 <div>
-                  <div className="text-sm text-neutral-400 mb-1">Email</div>
-                  <div className="text-white font-medium">amytracyhansen@gmail.com</div>
+                  <div className="text-sm text-neutral-600 mb-1">Email</div>
+                  <div className="text-primary-900 font-medium">amytracyhansen@gmail.com</div>
                 </div>
               </motion.a>
 
@@ -89,33 +89,16 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ x: 5 }}
-                className="flex items-center gap-4 p-4 bg-neutral-800/50 border border-neutral-700/50 rounded-xl hover:border-primary-500/50 transition-all duration-300 group"
+                className="flex items-center gap-4 p-4 bg-white/80 border border-neutral-200 rounded-xl hover:border-primary-300 transition-all duration-300 group shadow-sm"
               >
-                <div className="w-12 h-12 bg-primary-500/10 rounded-lg flex items-center justify-center group-hover:bg-primary-500/20 transition-colors">
-                  <Linkedin className="w-6 h-6 text-primary-400" />
+                <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center group-hover:bg-primary-100 transition-colors">
+                  <Linkedin className="w-6 h-6 text-primary-700" />
                 </div>
                 <div>
-                  <div className="text-sm text-neutral-400 mb-1">LinkedIn</div>
-                  <div className="text-white font-medium">Connect on LinkedIn</div>
+                  <div className="text-sm text-neutral-600 mb-1">LinkedIn</div>
+                  <div className="text-primary-900 font-medium">Connect on LinkedIn</div>
                 </div>
               </motion.a>
-            </div>
-
-            {/* Decorative Element */}
-            <div className="hidden lg:block mt-12">
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                className="relative w-full h-64 rounded-2xl overflow-hidden"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-accent-500/20 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-6xl font-bold text-white/10 mb-2">16+</div>
-                    <div className="text-neutral-500">Years of Excellence</div>
-                  </div>
-                </div>
-              </motion.div>
             </div>
           </motion.div>
 
@@ -126,11 +109,11 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <form onSubmit={handleSubmit} className="bg-neutral-800/50 backdrop-blur-sm border border-neutral-700/50 rounded-2xl p-8 space-y-6">
+            <form onSubmit={handleSubmit} className="bg-white/90 backdrop-blur-sm border border-neutral-200 rounded-2xl p-8 space-y-6 shadow-sm">
               {!isSubmitted ? (
                 <>
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-neutral-300 mb-2">
+                    <label htmlFor="name" className="block text-sm font-medium text-neutral-700 mb-2">
                       Full Name
                     </label>
                     <input
@@ -140,13 +123,13 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-neutral-900/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-lg text-primary-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-700 focus:border-transparent transition-all"
                       placeholder="John Doe"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-neutral-300 mb-2">
+                    <label htmlFor="email" className="block text-sm font-medium text-neutral-700 mb-2">
                       Email Address
                     </label>
                     <input
@@ -156,13 +139,13 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-neutral-900/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-lg text-primary-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-700 focus:border-transparent transition-all"
                       placeholder="john@example.com"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-neutral-300 mb-2">
+                    <label htmlFor="message" className="block text-sm font-medium text-neutral-700 mb-2">
                       Message
                     </label>
                     <textarea
@@ -172,7 +155,7 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       rows="6"
-                      className="w-full px-4 py-3 bg-neutral-900/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all resize-none"
+                      className="w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-lg text-primary-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-700 focus:border-transparent transition-all resize-none"
                       placeholder="Tell me about your project or how I can help..."
                     />
                   </div>
@@ -181,7 +164,7 @@ const Contact = () => {
                     type="submit"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full px-6 py-4 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 shadow-lg hover:shadow-primary-500/50"
+                    className="w-full px-6 py-4 bg-primary-900 hover:bg-primary-800 text-white rounded-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 shadow-lg hover:shadow-primary-900/50"
                   >
                     <Send className="w-5 h-5" />
                     Send Message
@@ -193,11 +176,11 @@ const Contact = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex flex-col items-center justify-center py-12"
                 >
-                  <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mb-4">
-                    <CheckCircle className="w-10 h-10 text-green-400" />
+                  <div className="w-20 h-20 bg-accent-100 rounded-full flex items-center justify-center mb-4">
+                    <CheckCircle className="w-10 h-10 text-accent-700" />
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                  <p className="text-neutral-400 text-center">Thank you for reaching out. I'll get back to you soon.</p>
+                  <h3 className="text-2xl font-bold text-primary-900 mb-2">Message Sent!</h3>
+                  <p className="text-neutral-600 text-center">Thank you for reaching out. I'll get back to you soon.</p>
                 </motion.div>
               )}
             </form>

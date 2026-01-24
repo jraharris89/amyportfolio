@@ -1,15 +1,57 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, TrendingUp, Users, Award, CheckCircle, Plane, BookOpen } from 'lucide-react';
+import { Briefcase, TrendingUp, Users, Award, CheckCircle, Plane, BookOpen, ArrowRight, ArrowLeft } from 'lucide-react';
 
 const Timeline = () => {
   const [selectedJob, setSelectedJob] = useState(null);
 
   const timelineData = [
     {
+      id: 7,
+      company: 'Citibank',
+      role: 'Credit Management Specialist',
+      period: 'August 2024 - Current',
+      location: 'Customer Service',
+      color: 'primary',
+      icon: Briefcase,
+      achievements: [
+        {
+          icon: CheckCircle,
+          text: 'Delivered exceptional customer service',
+          metric: 'Addressing inquiries and resolving account-related concerns'
+        },
+        {
+          icon: TrendingUp,
+          text: 'Maintained performance metrics',
+          metric: 'While ensuring positive customer experience'
+        }
+      ]
+    },
+    {
+      id: 6,
+      company: 'Bogus Basin Ski Resort',
+      role: 'Customer Service Management',
+      period: 'June 2023 - February 2024',
+      location: 'Membership Sales',
+      color: 'accent',
+      icon: Users,
+      achievements: [
+        {
+          icon: CheckCircle,
+          text: 'Oversaw membership sales',
+          metric: 'Ensuring seamless customer service and operational excellence'
+        },
+        {
+          icon: Users,
+          text: 'Provided training and guidance to team members',
+          metric: 'Enhanced overall service quality'
+        }
+      ]
+    },
+    {
       id: 1,
       company: 'T-Mobile',
-      role: 'Learning & Development Performance Manager',
+      role: 'Learning & Development\nPerformance Manager',
       period: 'March 2017 - August 2020',
       location: 'Global Care',
       color: 'primary',
@@ -76,7 +118,7 @@ const Timeline = () => {
     {
       id: 3,
       company: 'T-Mobile',
-      role: 'Coach, Customer Care',
+      role: 'Operations Coach',
       period: 'November 2009 - October 2013',
       location: 'Customer Care',
       color: 'primary',
@@ -150,48 +192,6 @@ const Timeline = () => {
           metric: 'Maintaining performance metrics and exceeding satisfaction goals'
         }
       ]
-    },
-    {
-      id: 6,
-      company: 'Bogus Basin Ski Resort',
-      role: 'Customer Service Management',
-      period: 'June 2023 - February 2024',
-      location: 'Membership Sales',
-      color: 'accent',
-      icon: Users,
-      achievements: [
-        {
-          icon: CheckCircle,
-          text: 'Oversaw membership sales',
-          metric: 'Ensuring seamless customer service and operational excellence'
-        },
-        {
-          icon: Users,
-          text: 'Provided training and guidance to team members',
-          metric: 'Enhanced overall service quality'
-        }
-      ]
-    },
-    {
-      id: 7,
-      company: 'Citibank',
-      role: 'Customer Service Representative',
-      period: 'August 2024 - Current',
-      location: 'Customer Service',
-      color: 'primary',
-      icon: Briefcase,
-      achievements: [
-        {
-          icon: CheckCircle,
-          text: 'Delivered exceptional customer service',
-          metric: 'Addressing inquiries and resolving account-related concerns'
-        },
-        {
-          icon: TrendingUp,
-          text: 'Maintained performance metrics',
-          metric: 'While ensuring positive customer experience'
-        }
-      ]
     }
   ];
 
@@ -200,7 +200,7 @@ const Timeline = () => {
   };
 
   return (
-    <section id="timeline" className="relative py-24 bg-gradient-to-b from-neutral-900 via-neutral-800 to-neutral-900">
+    <section id="timeline" className="relative py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -210,21 +210,18 @@ const Timeline = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-20"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-4">
             Career Trajectory &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
               Proven Impact
             </span>
           </h2>
-          <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
-            Click on any position to explore detailed achievements and measurable results
-          </p>
         </motion.div>
 
         {/* Timeline */}
         <div className="relative">
           {/* Vertical Line */}
-          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-primary-500/50 via-accent-500/50 to-primary-500/50"></div>
+          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-primary-300 via-accent-300 to-primary-300"></div>
 
           {/* Timeline Items */}
           <div className="space-y-12">
@@ -251,11 +248,11 @@ const Timeline = () => {
                         whileTap={{ scale: 0.95 }}
                         className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 ${
                           isSelected
-                            ? `bg-${job.color}-500 shadow-lg shadow-${job.color}-500/50`
-                            : 'bg-neutral-800 border-2 border-neutral-700 hover:border-primary-500'
+                            ? job.color === 'primary' ? 'bg-primary-700 shadow-lg shadow-primary-700/50' : 'bg-accent-700 shadow-lg shadow-accent-700/50'
+                            : 'bg-white border-2 border-neutral-300 hover:border-primary-700'
                         }`}
                       >
-                        <Icon className={`w-8 h-8 ${isSelected ? 'text-white' : 'text-neutral-400'}`} />
+                        <Icon className={`w-8 h-8 ${isSelected ? 'text-white' : 'text-neutral-500'}`} />
                       </motion.button>
                     </div>
 
@@ -264,30 +261,45 @@ const Timeline = () => {
                       <motion.div
                         onClick={() => handleJobClick(job.id)}
                         whileHover={{ scale: 1.02 }}
-                        className={`cursor-pointer p-6 rounded-2xl border transition-all duration-300 ${
+                        className={`relative cursor-pointer p-6 rounded-2xl border transition-all duration-300 ${
                           isSelected
-                            ? `bg-${job.color}-500/10 border-${job.color}-500/50 shadow-xl`
-                            : 'bg-neutral-800/50 border-neutral-700/50 hover:border-neutral-600'
+                            ? job.color === 'primary' ? 'bg-primary-50 border-primary-300 shadow-xl' : 'bg-accent-50 border-accent-300 shadow-xl'
+                            : 'bg-white/80 backdrop-blur-sm border-neutral-200 hover:border-neutral-300'
                         }`}
                       >
-                        {/* Mobile Icon */}
-                        <div className="md:hidden mb-4 flex justify-center">
-                          <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                            isSelected ? `bg-${job.color}-500` : 'bg-neutral-700'
-                          }`}>
-                            <Icon className="w-6 h-6 text-white" />
+                        {/* Arrow Indicator - Desktop - Inside box */}
+                        <div className={`hidden md:block absolute top-1/2 -translate-y-1/2 ${isEven ? 'left-6' : 'right-6'}`}>
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                            isSelected
+                              ? job.color === 'primary' ? 'bg-primary-700' : 'bg-accent-700'
+                              : 'bg-neutral-300'
+                          } transition-colors duration-300`}>
+                            {isEven ? (
+                              <ArrowLeft className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-neutral-600'}`} />
+                            ) : (
+                              <ArrowRight className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-neutral-600'}`} />
+                            )}
                           </div>
                         </div>
 
-                        <div className="text-sm text-primary-400 font-semibold mb-2">{job.period}</div>
-                        <h3 className="text-2xl font-display font-bold text-white mb-1">{job.role}</h3>
-                        <div className="text-neutral-400 mb-2">{job.company}</div>
-                        <div className="text-sm text-neutral-500">{job.location}</div>
+                        {/* Mobile Icon */}
+                        <div className="md:hidden mb-4 flex justify-center">
+                          <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                            isSelected ? (job.color === 'primary' ? 'bg-primary-700' : 'bg-accent-700') : 'bg-neutral-200'
+                          }`}>
+                            <Icon className={`w-6 h-6 ${isSelected ? 'text-white' : 'text-neutral-600'}`} />
+                          </div>
+                        </div>
+
+                        <div className="text-sm text-primary-700 font-semibold mb-2">{job.period}</div>
+                        <h3 className="text-2xl font-display font-bold text-primary-900 mb-1 whitespace-pre-line">{job.role}</h3>
+                        <div className="text-neutral-700 mb-2">{job.company}</div>
+                        <div className="text-sm text-neutral-600">{job.location}</div>
                       </motion.div>
                     </div>
 
-                    {/* Impact Panel - Desktop */}
-                    <div className="hidden md:block w-5/12">
+                    {/* Impact Panel */}
+                    <div className="w-full md:w-5/12">
                       <AnimatePresence>
                         {isSelected && (
                           <motion.div
@@ -295,10 +307,10 @@ const Timeline = () => {
                             animate={{ opacity: 1, x: 0, height: 'auto' }}
                             exit={{ opacity: 0, x: isEven ? 50 : -50, height: 0 }}
                             transition={{ duration: 0.4 }}
-                            className="bg-neutral-900/90 backdrop-blur-sm border border-neutral-700 rounded-2xl p-6 shadow-2xl"
+                            className="relative z-20 bg-white/95 backdrop-blur-sm border border-neutral-200 rounded-2xl p-6 shadow-2xl"
                           >
-                            <h4 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                              <Award className="w-5 h-5 text-accent-400" />
+                            <h4 className="text-lg font-bold text-primary-900 mb-4 flex items-center gap-2">
+                              <Award className="w-5 h-5 text-accent-700" />
                               Key Achievements & Impact
                             </h4>
                             <div className="space-y-4">
@@ -312,12 +324,12 @@ const Timeline = () => {
                                     transition={{ delay: idx * 0.1 }}
                                     className="flex gap-3"
                                   >
-                                    <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center">
-                                      <AchIcon className="w-4 h-4 text-primary-400" />
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-primary-50 flex items-center justify-center">
+                                      <AchIcon className="w-4 h-4 text-primary-700" />
                                     </div>
                                     <div>
-                                      <p className="text-white font-medium text-sm mb-1">{achievement.text}</p>
-                                      <p className="text-neutral-400 text-xs">{achievement.metric}</p>
+                                      <p className="text-primary-900 font-medium text-sm mb-1">{achievement.text}</p>
+                                      <p className="text-neutral-600 text-xs">{achievement.metric}</p>
                                     </div>
                                   </motion.div>
                                 );
@@ -328,46 +340,6 @@ const Timeline = () => {
                       </AnimatePresence>
                     </div>
                   </div>
-
-                  {/* Impact Panel - Mobile */}
-                  <AnimatePresence>
-                    {isSelected && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.4 }}
-                        className="md:hidden mt-4 bg-neutral-900/90 backdrop-blur-sm border border-neutral-700 rounded-2xl p-6 shadow-2xl"
-                      >
-                        <h4 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                          <Award className="w-5 h-5 text-accent-400" />
-                          Key Achievements & Impact
-                        </h4>
-                        <div className="space-y-4">
-                          {job.achievements.map((achievement, idx) => {
-                            const AchIcon = achievement.icon;
-                            return (
-                              <motion.div
-                                key={idx}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: idx * 0.1 }}
-                                className="flex gap-3"
-                              >
-                                <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center">
-                                  <AchIcon className="w-4 h-4 text-primary-400" />
-                                </div>
-                                <div>
-                                  <p className="text-white font-medium text-sm mb-1">{achievement.text}</p>
-                                  <p className="text-neutral-400 text-xs">{achievement.metric}</p>
-                                </div>
-                              </motion.div>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </motion.div>
               );
             })}
