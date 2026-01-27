@@ -212,7 +212,7 @@ const Timeline = () => {
         >
           <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-4">
             Career Trajectory &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
+            <span className="text-primary-700">
               Proven Impact
             </span>
           </h2>
@@ -233,6 +233,7 @@ const Timeline = () => {
               return (
                 <motion.div
                   key={job.id}
+                  layout
                   initial={{ opacity: 0, x: isEven ? -50 : 50 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
@@ -299,14 +300,15 @@ const Timeline = () => {
                     </div>
 
                     {/* Impact Panel */}
-                    <div className="w-full md:w-5/12">
-                      <AnimatePresence>
+                    <div className="w-full md:w-5/12 min-h-[100px]">
+                      <AnimatePresence mode="popLayout">
                         {isSelected && (
                           <motion.div
-                            initial={{ opacity: 0, x: isEven ? 50 : -50, height: 0 }}
-                            animate={{ opacity: 1, x: 0, height: 'auto' }}
-                            exit={{ opacity: 0, x: isEven ? 50 : -50, height: 0 }}
-                            transition={{ duration: 0.4 }}
+                            layout
+                            initial={{ opacity: 0, x: isEven ? 50 : -50, scale: 0.95 }}
+                            animate={{ opacity: 1, x: 0, scale: 1 }}
+                            exit={{ opacity: 0, x: isEven ? 50 : -50, scale: 0.95 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
                             className="relative z-20 bg-white/95 backdrop-blur-sm border border-neutral-200 rounded-2xl p-6 shadow-2xl"
                           >
                             <h4 className="text-lg font-bold text-primary-900 mb-4 flex items-center gap-2">

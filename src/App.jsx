@@ -1,6 +1,6 @@
 import React from "react";
 import Hero from "./components/Hero";
-import MetricsBar from "./components/MetricsBar";
+// import MetricsBar from "./components/MetricsBar"; // Backup - kept for future use
 import Timeline from "./components/Timeline";
 import Skills from "./components/Skills";
 import Testimonials from "./components/Testimonials";
@@ -21,7 +21,6 @@ function App() {
       {/* Every section below must have bg-transparent to see the orbs */}
       <main className="relative z-10">
         <Hero />
-        <MetricsBar />
         <Timeline />
         <Skills />
         <Testimonials />

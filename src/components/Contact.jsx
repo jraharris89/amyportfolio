@@ -43,7 +43,7 @@ const Contact = () => {
         >
           <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-4">
             Let's{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
+            <span className="text-primary-700">
               Connect
             </span>
           </h2>

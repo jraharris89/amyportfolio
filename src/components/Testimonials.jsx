@@ -1,35 +1,32 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const testimonials = [
     {
-      quote: "Amy's strategic approach to leadership development transformed our team's performance. Her ability to coach individuals while maintaining sight of organizational goals is exceptional.",
-      author: "Senior Operations Director",
-      company: "T-Mobile",
-      role: "Leadership Team"
+      quote:
+        "Amy helped me navigate the cultural shock of moving to a new country and starting a new career, building a lasting relationship rooted in mutual respect and genuine care. She doesn't just teach—she invests in your success and empowers you to thrive.",
+      author: "Heidy Gonzalez",
+      company: "BPO Industry",
+      role: "Learning Director",
     },
     {
-      quote: "As a nationally ranked trainer, Amy consistently delivered top-tier training programs that set the standard across the organization. Her expertise in curriculum design is unmatched.",
-      author: "Training & Development VP",
-      company: "T-Mobile",
-      role: "Learning & Development"
+      quote:
+        "Amy has a servant's heart and is always willing to take time out of her day to help teammates, whether they're seasoned or new. Her positivity, professional spirit, and willingness to contribute her experience help acclimate team members to their role and the culture.",
+      author: "Josh Hall",
+      company: "Citibank",
+      role: "Director of Card Services",
     },
     {
-      quote: "Amy's coaching style is both empowering and results-driven. She helped our team achieve top 10% performance rankings through her innovative approach to performance management.",
-      author: "Customer Care Manager",
+      quote:
+        "Amy is a standout trainer with a natural ability to connect with new hires and make learning feel approachable, engaging, and even fun. Her genuine empathy and care showed in how invested she was in their success—she didn't just train people, she supported them and helped them build confidence from day one.",
+      author: "Mandy Williams",
       company: "T-Mobile",
-      role: "Operations Management"
+      role: "Leadership Development Manager",
     },
-    {
-      quote: "Her facilitation skills are remarkable. Amy has the unique ability to engage large audiences while ensuring every participant feels heard and valued. A true expert in her field.",
-      author: "Learning Strategist",
-      company: "T-Mobile",
-      role: "Instructional Design"
-    }
   ];
 
   const nextTestimonial = () => {
@@ -37,7 +34,9 @@ const Testimonials = () => {
   };
 
   const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
+    );
   };
 
   useEffect(() => {
@@ -50,12 +49,6 @@ const Testimonials = () => {
 
   return (
     <section className="relative py-24 bg-transparent overflow-hidden">
-      {/* Background Decoration */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-10 left-10 w-96 h-96 bg-primary-700 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent-700 rounded-full blur-3xl"></div>
-      </div>
-
       <div className="relative max-w-5xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -66,8 +59,8 @@ const Testimonials = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-4">
-            Professional{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
+            Professional{" "}
+            <span className="text-primary-700">
               Endorsements
             </span>
           </h2>
@@ -141,8 +134,8 @@ const Testimonials = () => {
                   <div
                     className={`h-2 rounded-full transition-all duration-300 ${
                       index === currentIndex
-                        ? 'w-8 bg-gradient-to-r from-primary-700 to-accent-700'
-                        : 'w-2 bg-neutral-300 group-hover:bg-neutral-400'
+                        ? "w-8 bg-gradient-to-r from-primary-700 to-accent-700"
+                        : "w-2 bg-neutral-300 group-hover:bg-neutral-400"
                     }`}
                   />
                 </button>

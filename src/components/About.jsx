@@ -1,49 +1,53 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Heart, Lightbulb, Target, Users } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { Heart, Lightbulb, Target, Users } from "lucide-react";
 
 const About = () => {
   const values = [
     {
       icon: Heart,
-      title: 'People-First Approach',
-      description: 'Committed to developing individuals and unlocking their full potential through personalized coaching and mentorship.'
+      title: "People-First Approach",
+      description:
+        "Committed to developing individuals and unlocking their full potential through personalized coaching and mentorship.",
     },
     {
       icon: Lightbulb,
-      title: 'Innovation in Learning',
-      description: 'Continuously evolving training methodologies to meet the dynamic needs of modern organizations and learners.'
+      title: "Innovation in Learning",
+      description:
+        "Continuously evolving training methodologies to meet the dynamic needs of modern organizations and learners.",
     },
     {
       icon: Target,
-      title: 'Results-Driven',
-      description: 'Focused on measurable outcomes that drive performance improvements and organizational success.'
+      title: "Results-Driven",
+      description:
+        "Focused on measurable outcomes that drive performance improvements and organizational success.",
     },
     {
       icon: Users,
-      title: 'Collaborative Leadership',
-      description: 'Building strong partnerships across teams and departments to create sustainable learning cultures.'
-    }
+      title: "Collaborative Leadership",
+      description:
+        "Building strong partnerships across teams and departments to create sustainable learning cultures.",
+    },
   ];
 
   return (
     <section className="relative py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column - Image */}
+        {/* 60/40 Asymmetrical Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
+          {/* Left Column - Image (40% - 2 columns) */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative"
+            className="relative lg:col-span-2"
           >
-            <div className="relative w-full aspect-[4/5] max-w-md mx-auto">
-              {/* Decorative Background */}
-              <div className="absolute -inset-4 bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-3xl blur-2xl"></div>
+            <div className="relative w-full aspect-[3/4] max-w-sm mx-auto lg:mx-0">
+              {/* Softer, More Ethereal Background Gradient */}
 
-              {/* Image Container */}
-              <div className="relative w-full h-full rounded-3xl overflow-hidden border-4 border-accent-700 shadow-2xl bg-white">
+              {/* Image Container with Thinner Border */}
+              <div className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-accent-700 shadow-xl bg-white">
                 {/* Placeholder for secondary photo */}
                 <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-neutral-100 to-neutral-50">
                   <div className="text-center p-8">
@@ -56,68 +60,85 @@ const About = () => {
                 {/* Replace with: <img src="/path-to-about-photo.jpg" alt="Amy Hansen - About" className="w-full h-full object-cover" /> */}
               </div>
 
-              {/* Accent Elements */}
+              {/* Softer Accent Elements */}
               <motion.div
-                className="absolute -top-6 -left-6 w-24 h-24 bg-primary-700/20 rounded-2xl blur-xl"
+                className="absolute -top-4 -left-4 w-20 h-20 bg-primary-600/15 rounded-2xl blur-2xl"
                 animate={{
                   rotate: [0, 90, 0],
                 }}
                 transition={{
                   duration: 10,
                   repeat: Infinity,
-                  ease: "linear"
+                  ease: "linear",
                 }}
               />
               <motion.div
-                className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent-700/20 rounded-full blur-xl"
+                className="absolute -bottom-4 -right-4 w-24 h-24 bg-accent-600/15 rounded-full blur-2xl"
                 animate={{
                   scale: [1, 1.2, 1],
                 }}
                 transition={{
                   duration: 6,
                   repeat: Infinity,
-                  ease: "easeInOut"
+                  ease: "easeInOut",
                 }}
               />
             </div>
           </motion.div>
 
-          {/* Right Column - Content */}
+          {/* Right Column - Content (60% - 3 columns) */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            className="lg:col-span-3"
           >
-            <div className="mb-6">
-              <span className="px-4 py-2 bg-accent-50 text-accent-800 rounded-full text-sm font-medium border border-accent-200">
+            {/* Pill Label Above Heading */}
+            <div className="mb-4">
+              <span className="inline-block px-4 py-2 bg-accent-50 text-accent-800 rounded-full text-sm font-medium border border-accent-200">
                 About Me
               </span>
             </div>
 
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-6">
-              Passionate About{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
-                Developing Leaders
-              </span>
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-6 leading-tight">
+              Passionate About{" "}
+              <span className="text-primary-700">Developing Leaders</span>
             </h2>
 
-            <div className="space-y-4 text-lg text-neutral-700 leading-relaxed mb-8">
+            {/* Improved Typography with Better Line Height */}
+            <div className="space-y-5 text-base text-neutral-700 leading-[1.75] mb-10">
               <p>
-                With over 16 years of experience in leadership development and training, I've dedicated my career to empowering individuals and teams to reach their highest potential. My journey began at T-Mobile, where I progressed from frontline customer service to becoming a nationally ranked trainer and performance manager.
+                With over 16 years of experience in leadership development and
+                training, I've dedicated my career to empowering individuals and
+                teams to reach their highest potential. My journey began at
+                T-Mobile, where I progressed from frontline customer service to
+                becoming a nationally ranked trainer and performance manager.
               </p>
               <p>
-                Throughout my career, I've had the privilege of coaching hundreds of professionals, designing comprehensive training programs, and partnering with leadership teams to drive organizational excellence. My approach combines strategic thinking with genuine care for people's growth and development.
+                Throughout my career, I've had the privilege of coaching
+                hundreds of professionals, designing comprehensive training
+                programs, and partnering with leadership teams to drive
+                organizational excellence.
               </p>
               <p>
-                What drives me is seeing the moment when someone discovers their capability to lead, to inspire others, and to achieve results they didn't think possible. I believe that exceptional leadership development isn't just about teaching skills—it's about transforming mindsets and building confidence.
+                My approach combines strategic thinking with genuine care for
+                people's growth and development. What drives me is seeing the
+                moment when someone discovers their capability to lead, to
+                inspire others, and to achieve results they didn't think
+                possible.
+              </p>
+              <p>
+                I believe that exceptional leadership development isn't just
+                about teaching skills—it's about transforming mindsets and
+                building confidence.
               </p>
             </div>
 
-            {/* Values Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10">
+            {/* 2x2 Feature Cards Grid with Better Integration */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {values.map((value, index) => {
-                const Icon = value.icon;
+                const isEven = index % 2 === 0;
                 return (
                   <motion.div
                     key={index}
@@ -125,14 +146,22 @@ const About = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    whileHover={{ y: -5 }}
-                    className="p-6 bg-white/80 backdrop-blur-sm border border-neutral-200 rounded-xl hover:border-primary-300 transition-all duration-300 shadow-sm"
+                    whileHover={{
+                      y: -4,
+                      shadow: "0 8px 20px rgba(0,0,0,0.08)",
+                    }}
+                    className={`p-5 backdrop-blur-sm rounded-xl transition-all duration-300 ${
+                      isEven
+                        ? "bg-primary-50/80 border border-primary-200 hover:border-primary-300 shadow-[0_2px_8px_rgba(67,56,202,0.06)]"
+                        : "bg-accent-50/80 border border-accent-200 hover:border-accent-300 shadow-[0_2px_8px_rgba(6,95,70,0.06)]"
+                    }`}
                   >
-                    <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6 text-primary-700" />
-                    </div>
-                    <h3 className="text-primary-900 font-bold mb-2">{value.title}</h3>
-                    <p className="text-neutral-600 text-sm leading-relaxed">{value.description}</p>
+                    <h3 className="text-primary-900 font-bold text-sm mb-2 leading-tight">
+                      {value.title}
+                    </h3>
+                    <p className="text-neutral-600 text-xs leading-[1.6]">
+                      {value.description}
+                    </p>
                   </motion.div>
                 );
               })}

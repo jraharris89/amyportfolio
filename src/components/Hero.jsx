@@ -36,7 +36,7 @@ const Hero = () => {
               className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-900 mb-4 leading-tight"
             >
               Transforming Operations Through{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
+              <span className="text-primary-700">
                 Strategic Leadership
               </span>
             </motion.h1>

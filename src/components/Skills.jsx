@@ -82,7 +82,7 @@ const Skills = () => {
         >
           <h2 className="text-4xl md:text-5xl font-display font-bold text-primary-900 mb-4">
             Skills &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-700 to-accent-700">
+            <span className="text-primary-700">
               Expertise
             </span>
           </h2>
@@ -145,37 +145,6 @@ const Skills = () => {
           ))}
         </div>
 
-        {/* Additional Competencies */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-12 text-center"
-        >
-          <div className="inline-flex flex-wrap gap-3 justify-center">
-            {[
-              'Cross-Functional Collaboration',
-              'Change Management',
-              'Performance Metrics',
-              'Quality Assurance',
-              'Team Development',
-              'Process Improvement'
-            ].map((competency, index) => (
-              <motion.span
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ scale: 1.05 }}
-                className="px-5 py-2.5 bg-white border border-neutral-200 text-neutral-700 rounded-full text-sm font-medium hover:border-primary-300 hover:bg-primary-50 transition-all duration-200 shadow-sm"
-              >
-                {competency}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );
