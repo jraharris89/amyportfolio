@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/amyportfolio/static/css/main.dd7e2a09.css",
+    "main.js": "/amyportfolio/static/js/main.80cb8b59.js",
+    "static/media/headshot.jpg": "/amyportfolio/static/media/headshot.664c05f6d4e7f37562cc.jpg",
+    "index.html": "/amyportfolio/index.html",
+    "main.dd7e2a09.css.map": "/amyportfolio/static/css/main.dd7e2a09.css.map",
+    "main.80cb8b59.js.map": "/amyportfolio/static/js/main.80cb8b59.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.dd7e2a09.css",
+    "static/js/main.80cb8b59.js"
+  ]
+}
